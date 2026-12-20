@@ -1,0 +1,12 @@
+# Generated from the verified 0.1.306 Linux runtime; no dependency upgrades.
+# declarations-sha256: f94b0ea1b9db9f653fcf46962e42bce7fc728cae1fb76852acf2d4d822d38703
+-r requirements.lock
+fastjsonschema==2.21.2
+iniconfig==2.3.1
+packaging==26.3
+pluggy==1.7.0
+pygments==2.21.0
+pymupdf==1.28.2
+pytest==9.1.1
+pytest-asyncio==1.4.0
+ruff==0.17.1

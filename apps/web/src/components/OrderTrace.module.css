@@ -1,0 +1,6 @@
+.body, .path { display: grid; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.body { grid-template-columns: minmax(0, 1fr); }
+.body button { height: auto; white-space: normal; overflow-wrap: anywhere; }
+.path { padding: 12px; border: 1px solid #d8e1eb; border-radius: 8px; gap: 5px; }
+.search { display: flex; flex-wrap: wrap; gap: 6px; }
+.search input { min-width: 0; flex: 1 1 210px; padding: 6px 9px; border: 1px solid #bac9d7; border-radius: 6px; }

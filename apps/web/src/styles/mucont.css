@@ -1,0 +1,97 @@
+/* Shared identity. The shell and controls change colour without changing the
+   width of spreadsheet cells, frozen offsets, or document print styles. */
+:root {
+  --mu-blue:#3c65af; --mu-night:#171532; --mu-rose:#ee4589;
+  --accent:#345fa9; --accent-strong:#254883; --ink:#191c39;
+  --ink-muted:#616d85; --border:#d5dceb; --border-strong:#9baece;
+  --paper:#fff; --paper-soft:#f6f8fc; --fog:#f2f5fb; --line:#e1e6f0;
+  --shadow:0 8px 32px #1828580d; --shadow-tight:0 3px 14px #162a510a;
+  --mu-font:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+html,body,body .appShell {background:#f3f6fb;color:var(--ink);font-family:var(--mu-font)}
+.muMark {display:block;width:1em;height:1em;flex:none}
+.mcLogin {display:grid;grid-template-columns:minmax(400px, 46fr) 54fr;position:relative;background:white;
+  min-height:100vh;min-height:100svh;color:var(--mu-night);isolation:isolate}
+.mcLoginPanel {align-self:center;width:min(360px,calc(100% - 64px));margin:0 auto;padding:clamp(28px,8vh,110px) 0}
+.mcBrand {display:inline-flex;align-items:center;gap:11px;font-size:29px;letter-spacing:-1.4px;font-weight:800;line-height:1.1}
+.mcBrand .muMark{width:32px;height:32px}
+.mcLogin form {margin-top:clamp(32px,7vh,82px);display:flex;flex-direction:column;gap:21px}
+.mcLogin h1 {font-size:29px;margin:0;font-weight:720;letter-spacing:-.6px;line-height:1.3}
+.mcLoginText {margin:-12px 0 8px;color:#62708a;font-size:14px;line-height:1.6}
+.mcLogin label,.mcFields label {display:grid;gap:8px;text-align:left;color:#353d59;font-weight:580;font-size:14px}
+.mcLogin input,.mcFields input,.mcFields textarea {min-width:0;width:100%;border:1px solid #ced7e8;background:#fff;
+  color:var(--ink);padding:10px 13px;border-radius:8px;box-shadow:none;outline:none;font:inherit;font-weight:400}
+.mcLogin input{height:46px;font-size:16px}
+.mcLogin input:focus,.mcFields :is(input,textarea):focus,.businessShell :is(input,textarea,select):focus {
+  border-color:var(--mu-blue);outline:2px solid #3c65af2a;outline-offset:0}
+.mcPassword {display:block;position:relative}
+.mcPassword input{padding-right:46px}
+.mcPassword .mcIcon{position:absolute;top:4px;right:4px}
+button.mcIcon {background:transparent;color:#6a7691;display:inline-grid;place-items:center;
+  border:0;box-shadow:none;border-radius:6px;width:38px;height:38px;padding:0;cursor:pointer}
+button.mcIcon:hover{background:#edf2fb;color:var(--mu-blue)}
+.mcLoginButton,.mcLoginButton:disabled {display:flex;align-items:center;justify-content:center;gap:10px;
+  border:0;border-radius:8px;background:var(--mu-blue);color:white;font-weight:650;min-height:48px;font-size:16px;
+  margin-top:6px;cursor:pointer;transition:background .15s}
+.mcLoginButton:hover:not(:disabled) {background:#244c97}
+.mcLoginButton:disabled {background:#647faa;cursor:default;opacity:1}
+.mcMotif {overflow:hidden;position:relative;margin:18px 18px 18px 0;border-radius:22px;
+  background:radial-gradient(ellipse at top right,#486abb 0%,transparent 64%),linear-gradient(135deg,#191d47 8%,#152556 62%,#241735)}
+.mcMotif .muMark {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-1deg);
+  width:116%;height:auto;opacity:.91}
+.mcMotif .muMark path:first-child{stroke:#7198ed}
+.mcMotif::after {position:absolute;content:"";inset:0;background:linear-gradient(150deg,#ffffff18,transparent 46%,#1318302e);pointer-events:none}
+@media(max-width:800px) {
+  .mcLogin{display:grid;grid-template-columns:minmax(0,1fr);border-top:4px solid transparent;
+    border-image:linear-gradient(90deg,var(--mu-blue) 0 72%,var(--mu-rose) 72%) 1}
+  .mcMotif{display:none}.mcLoginPanel{width:min(372px,calc(100% - 44px))}
+}
+.businessShell .businessSidebar,.businessShell .businessNavigationDrawerContent {
+  background:linear-gradient(173deg,#191c40 0%,#1e315f 100%);border-color:#222950;color:#fff}
+.businessShell .businessSidebarBrandMark{background:#fff;border:0;border-radius:10px}
+.businessSidebarBrandMark .muMark{width:68%;height:68%}
+.businessShell .businessSidebarBrand .eyebrow{color:#fff;text-transform:none;letter-spacing:-.5px;font-size:18px;font-weight:760}
+.businessShell .businessSidebarBrand strong{font-size:12px;color:#bdcbe7;font-weight:500}
+.businessShell .businessSidebarGroupLabel,.businessShell .businessSidebarAccount{color:#bac8e6}
+.businessShell .businessSidebarStep,.businessShell .businessSidebarLogout {color:#e5ecff;border-color:transparent}
+.businessShell .businessSidebarStep:not(.businessSidebarStepActive):hover,.businessShell .businessSidebarLogout:hover{background:#ffffff18;color:#fff}
+.businessShell .businessSidebarStepActive,.businessShell .businessSidebarStepActive:hover{color:white;
+  background:#385fa4;box-shadow:inset 3px 0 0 var(--mu-rose);border-color:#ffffff13}
+.businessShell .businessSidebarStep .businessSidebarIndex{color:inherit;background:transparent;border-color:transparent}
+.businessShell :is(.businessPanel,.settingsCenterPanel,.settingsCenterNav,.denseBusinessTableWrap,.businessDialog){
+  border-color:var(--border);box-shadow:var(--shadow-tight)}
+.businessShell .businessHeader{color:var(--mu-night);border-color:var(--border)}
+.businessShell .businessHeader h1,.businessShell .businessHeader h2 {color:var(--mu-night);letter-spacing:-.4px}
+.businessShell .settingsCenterNavItemActive {background:#e9f0ff;color:#244e99;box-shadow:inset 3px 0 0 var(--mu-blue)}
+body .primaryButton:not(:disabled),body button.businessPrimaryButton:not(:disabled){
+  background:var(--mu-blue);border-color:var(--mu-blue);color:#fff;box-shadow:0 1px 2px #1a3e7a16}
+body .primaryButton:hover:not(:disabled),body button.businessPrimaryButton:hover:not(:disabled){background:#2c5196;border-color:#2c5196}
+body button.secondaryButton:not(:disabled) {background:#fff;border-color:#cad5e7;color:#31496d}
+body button.secondaryButton:hover:not(:disabled){color:#214880;border-color:#91abda;background:#edf3ff}
+body :where(input[type=checkbox],input[type=radio]) {accent-color:var(--mu-blue)}
+body :where(button,a):focus-visible{outline:3px solid #648edf;outline-offset:2px}
+.businessShell .denseBusinessTable thead th {background-color:#edf2fb;color:#273d67;border-color:#d6dfee}
+.businessShell .denseBusinessTable tbody td {border-color:#e1e7f0}
+.businessShell .denseBusinessTable tbody tr:not([class]):hover td {background-color:#f2f6ff}
+.mcDialog {margin:auto;border:0;border-radius:14px;width:min(570px,calc(100% - 24px));max-height:min(90dvh,840px);
+  padding:0;color:var(--ink);box-shadow:0 24px 90px #151d4050}
+.mcDialog::backdrop{background:#121d3e61}
+.mcDialog form{display:flex;flex-direction:column;max-height:inherit}
+.mcDialog header,.mcDialog footer{display:flex;align-items:center;padding:14px 22px;gap:10px;border-bottom:1px solid var(--line)}
+.mcDialog h2{margin:0 auto 0 0;font-size:18px}
+.mcDialog footer{justify-content:flex-end;border:0;border-top:1px solid var(--line)}
+.mcDialog footer button {min-height:36px;padding-inline:16px}
+.mcDialog .formError{margin:0;padding:8px 22px;color:var(--danger)}
+.mcFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 22px;gap:18px;overflow:auto}
+.mcFields label:is([data-field=address],[data-field=mark]){grid-column:1/-1}
+.mcFields strong {white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mu-blue);font-weight:500}
+@media(max-width:530px){.mcFields{grid-template-columns:minmax(0,1fr);padding:16px}.mcDialog header,.mcDialog footer{padding:10px 16px}}
+.businessShell .businessSidebarStepNumber {color:#bed0f4;font-size:11px}
+.businessShell .businessSidebarStepper .businessSidebarStep:not(:last-child)::before {display:none}
+.businessShell .businessSidebarToggle {background:#ffffff0a;border-color:#ffffff26;color:#e2eaff}
+.businessShell .businessSidebarToggle:hover:not(:disabled) {background:#ffffff18;color:white}
+.businessShell .businessSidebarGroupLabel {font-size:11px;letter-spacing:.05em}
+.businessShell .businessSidebarStep {font-size:14px}
+.businessShell .businessSidebarBrand,.businessShell .businessSidebarFooter{border-color:#ffffff22}
+.businessShell .businessSidebar .businessSidebarBrand strong {line-height:1.5}
+.businessShell .denseBusinessTable th {font-size:12px}

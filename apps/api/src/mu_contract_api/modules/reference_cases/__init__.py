@@ -1,0 +1,1 @@
+"""Reference case catalog module."""

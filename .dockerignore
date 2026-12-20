@@ -1,0 +1,15 @@
+.git
+.env
+**/.env
+.env.*
+**/.env.*
+.worktrees
+.venv
+output
+**/__pycache__
+**/.pytest_cache
+apps/web/node_modules
+apps/web/.next
+apps/web/out
+
+apps/web/test-results

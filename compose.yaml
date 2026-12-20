@@ -1,0 +1,108 @@
+name: mucont
+x-runtime: &runtime
+  image: mucont-api:${RELEASE:-0.2.0}
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 40s
+  environment:
+    MU_CONTRACT_ENV: production
+    MU_CONTRACT_DATABASE_URL: postgresql+psycopg://mucont:${DB_PASSWORD:?set DB_PASSWORD}@db:5432/mucont
+    MU_CONTRACT_AUTH_OPERATOR_ACCOUNT: ${ADMIN_ACCOUNT:-admin}
+    MU_CONTRACT_AUTH_OPERATOR_PASSWORD: ${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+    MU_CONTRACT_AUTH_TOKEN_SECRET: ${SESSION_SECRET:?set SESSION_SECRET}
+    MU_CONTRACT_AUTH_COOKIE_SECURE: "true"
+    MU_CONTRACT_AUTH_COOKIE_PATH: /mucont/
+    MU_CONTRACT_AUTH_TOKEN_TTL_SECONDS: 43200
+    MU_CONTRACT_CORS_ALLOWED_ORIGINS: ${PUBLIC_ORIGIN:?set PUBLIC_ORIGIN}
+    MU_CONTRACT_PUBLIC_BASE_URL: ${PUBLIC_ORIGIN}
+    MU_CONTRACT_STORAGE_ROOT: /data/files
+    MU_CONTRACT_STORAGE_OPERATIONS_ROOT: /data/operations
+    MU_CONTRACT_PROJECT_ROOT: /data
+    MU_CONTRACT_STAFF_ENABLED: "false"
+    MU_CONTRACT_COLLABORATION_ENABLED: "false"
+    MU_CONTRACT_MULEDGER_INVOICE_DELIVERY_ENABLED: "false"
+    MU_CONTRACT_MULEDGER_PREPAYMENT_ENABLED: "false"
+    MUCONT_COMPANY: ${COMPANY:-}
+    MUCONT_ADDRESS: ${COMPANY_ADDRESS:-}
+    MUCONT_PHONE: ${COMPANY_PHONE:-}
+    MUCONT_EMAIL: ${COMPANY_EMAIL:-}
+  volumes:
+    - documents:/data
+  networks: [backend]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 192
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mucont
+      POSTGRES_DB: mucont
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks: [backend]
+    shm_size: 96mb
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mucont -d mucont"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  api:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    mem_limit: 880m
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 4
+  worker:
+    <<: *runtime
+    mem_limit: 800m
+    command: ["python", "-m", "mu_contract_api.modules.file_storage.worker"]
+    depends_on:
+      api: {condition: service_healthy}
+  web:
+    image: mucont-web:${RELEASE:-0.2.0}
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_BASE_PATH: /mucont
+        NEXT_PUBLIC_MU_CONTRACT_API_BASE_URL: /mucont/api
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 320m
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/mucont').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 4
+  edge:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    networks: [backend]
+    ports: ["127.0.0.1:${LOCAL_PORT:-18473}:8080"]
+    mem_limit: 96m
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_healthy}
+volumes:
+  database: {}
+  documents: {}
+networks:
+  backend:
+    ipam:
+      config:
+        - subnet: ${APP_SUBNET:?choose an unused private subnet}

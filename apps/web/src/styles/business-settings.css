@@ -1,0 +1,632 @@
+/* Shared rules consolidated from the legacy global stylesheet. */
+.inboundTemplateSettings { display: grid; gap: 16px; }
+.inboundTemplateActions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.inboundTemplateActions p { margin: 0; color: var(--ink-muted); font-size: 13px; }
+.inboundTemplateGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.inboundTemplateCard { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.inboundTemplateCard.isSelected { border-color: var(--accent, #2563eb); box-shadow: 0 0 0 1px var(--accent, #2563eb); }
+.inboundTemplateChoice { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; cursor: pointer; }
+.inboundTemplateChoice input { width: auto; margin: 0; }
+.inboundTemplateCurrent { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: #17613b; }
+.inboundTemplateDate { color: var(--ink-muted); font-size: 11px; line-height: 1.6; }
+.inboundTemplateDifferences { padding-left: 18px; font-size: 12px; line-height: 1.65; min-height: 100px; }
+.inboundTemplatePreview { display: block; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.inboundTemplatePreview img { display: block; width: 100%; height: auto; background: white; }
+.inboundTemplatePreview span { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 9px; font-size: 12px; background: var(--surface, #fff); }
+@media (max-width: 900px) { .inboundTemplateGrid { grid-template-columns: minmax(0, 1fr); } .inboundTemplateDifferences { min-height: 0; } }
+
+.settingsPanelFoldout {
+  margin-top: 12px;
+  padding: 0;
+}
+
+.storageSettingsPanel {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+}
+
+.storageSettingsHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.storageSettingsHeader > div {
+  display: grid;
+  gap: 5px;
+}
+
+.storageSettingsHeader p,
+.storageSettingsSnapshot {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.storageSettingsEyebrow {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.storageSettingsState {
+  font-size: 17px;
+}
+
+.storageSettingsState-healthy {
+  color: #17613b;
+}
+
+.storageSettingsState-read_only {
+  color: #9a2837;
+}
+
+.storageSettingsState-recovering {
+  color: #7a5300;
+}
+
+.storageSettingsRefresh {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 34px;
+  height: 34px;
+  justify-content: center;
+  padding: 0;
+  width: 34px;
+}
+
+.storageSettingsRefreshSpinning {
+  animation: storageRefreshSpin 0.8s linear infinite;
+}
+
+.storageSettingsFacts {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.storageSettingsFacts > div {
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.storageSettingsFacts dt {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.storageSettingsFacts dd {
+  color: var(--ink);
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.storageSettingsWarning,
+.storageSettingsError {
+  border: 1px solid;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 0;
+  padding: 9px 11px;
+}
+
+.storageSettingsWarning {
+  background: #fff8e6;
+  border-color: #e6c46e;
+  color: #6e4b00;
+}
+
+.storageSettingsError {
+  background: #fff1f2;
+  border-color: #f1a5ad;
+  color: #8b1e2d;
+}
+
+.deletedFilesPanel {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 14px;
+}
+
+.deletedFilesHeader {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.deletedFilesHeader > div {
+  display: grid;
+  gap: 3px;
+}
+
+.deletedFilesHeader h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.deletedFilesHeader span,
+.deletedFilesEmpty {
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.deletedFilesRefresh {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 32px;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 32px;
+}
+
+.deletedFilesTable {
+  border: 1px solid var(--line);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.deletedFilesRow {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(190px, 0.9fr) 130px 86px;
+  min-width: 0;
+  padding: 9px 10px;
+}
+
+.deletedFilesRow + .deletedFilesRow {
+  border-top: 1px solid var(--line);
+}
+
+.deletedFilesRowHeader {
+  background: #f5f7fa;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 800;
+  padding-block: 7px;
+}
+
+.deletedFilesIdentity,
+.deletedFilesDates,
+.deletedFilesReplicas {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.deletedFilesIdentity strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deletedFilesIdentity span,
+.deletedFilesDates,
+.deletedFilesReplicas {
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.deletedFilesReplicas .isAvailable {
+  color: #17613b;
+}
+
+.deletedFilesReplicas .isUnavailable {
+  color: #8b1e2d;
+}
+
+.deletedFilesAction {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.deletedFilesRestoreButton {
+  align-items: center;
+  display: inline-flex;
+  gap: 5px;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 8px;
+  width: 76px;
+}
+
+.deletedFilesEmpty,
+.deletedFilesError {
+  margin: 0;
+  padding: 8px 0;
+}
+
+.deletedFilesError {
+  color: #8b1e2d;
+  font-size: 12px;
+}
+
+@keyframes storageRefreshSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .storageSettingsFacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .deletedFilesRow {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .deletedFilesRowHeader {
+    display: none;
+  }
+
+  .deletedFilesDates,
+  .deletedFilesReplicas {
+    grid-column: 1;
+  }
+
+  .deletedFilesAction {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+.settingsPanelSummary {
+  cursor: pointer;
+  margin-bottom: 0;
+  padding: 14px;
+}
+
+.settingsPanelFoldout[open] > .settingsPanelSummary {
+  border-bottom: 1px solid #dbe4f0;
+}
+
+.settingsPanelBody {
+  display: grid;
+  gap: 10px;
+  padding: 12px 14px 14px;
+}
+
+.productAttachmentInheritanceEditor {
+  display: grid;
+  gap: 18px;
+}
+
+.productAttachmentDirectFields {
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(360px, 1.2fr);
+  padding-bottom: 18px;
+}
+
+.productAttachmentImageHeading,
+.productAttachmentFieldHeading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.productAttachmentImageHeading {
+  grid-column: 1;
+  justify-content: space-between;
+}
+
+.productAttachmentDirectRequirement {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.productAttachmentOverrideToggle {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+}
+
+.productAttachmentSharedFields {
+  display: grid;
+  gap: 0 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.productAttachmentInheritedField {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+  padding: 12px 0;
+}
+
+.productAttachmentInheritedField.wideField {
+  grid-column: 1 / -1;
+}
+
+.productAttachmentFieldHeading {
+  justify-content: flex-start;
+  margin-bottom: 7px;
+}
+
+.productAttachmentOverrideToggle {
+  margin-left: auto;
+}
+
+.productAttachmentSourceLabel {
+  border: 1px solid #afbdc9;
+  border-radius: 4px;
+  color: #526576;
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 0 5px;
+}
+
+.productAttachmentSourceLabel.product {
+  border-color: #69a47f;
+  color: #17613b;
+}
+
+.productAttachmentInheritedField input[readonly],
+.productAttachmentInheritedField textarea[readonly] {
+  background: #f2f5f7;
+  color: #4b5c6c;
+}
+
+.productAttachmentInheritedField textarea,
+.productAttachmentDirectRequirement textarea {
+  min-height: 78px;
+  resize: vertical;
+  width: 100%;
+}
+
+.productAttachmentBooleanValue {
+  min-height: 36px;
+}
+
+@media (max-width: 760px) {
+  .productAttachmentDirectFields,
+.productAttachmentSharedFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .productAttachmentDirectRequirement,
+.productAttachmentInheritedField.wideField {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .productAttachmentOverrideToggle {
+    margin-left: 0;
+  }
+}
+
+.settingsPanelFoldout {
+  overflow: hidden;
+}
+
+.settingsPanelSummary {
+  cursor: pointer;
+}
+
+.settingsPanelFoldout[open] > .settingsPanelSummary {
+  border-bottom-color: var(--line);
+}
+
+.settingsPanelHint {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 2px 0 0;
+}
+
+.settingsPanelSummary {
+  cursor: pointer;
+  list-style: none;
+  padding-right: 42px;
+  position: relative;
+}
+
+.settingsPanelSummary::-webkit-details-marker {
+  display: none;
+}
+
+.settingsPanelSummary::after {
+  border-bottom: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  color: var(--ink-muted);
+  content: "";
+  height: 8px;
+  position: absolute;
+  right: 17px;
+  top: 50%;
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform 160ms ease;
+  width: 8px;
+}
+
+.settingsPanelFoldout[open] > .settingsPanelSummary::after {
+  transform: translateY(-35%) rotate(225deg);
+}
+
+.settingsPanelSummary:hover,
+.settingsPanelSummary:focus-visible {
+  background: var(--paper-soft);
+}
+
+.settingsPanelSummary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.productAttachmentFieldHeading {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(120px, 1fr) max-content max-content;
+}
+
+.productAttachmentFieldHeading > span:first-child,
+.productAttachmentImageHeading > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.productAttachmentSourceLabel {
+  display: inline-flex;
+  margin: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.productAttachmentOverrideToggle,
+.productLargeImageToggle {
+  align-items: center;
+  display: inline-flex;
+  gap: 6px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.productAttachmentOverrideToggle input[type="checkbox"],
+.productLargeImageToggle input[type="checkbox"] {
+  flex: 0 0 16px;
+  height: 16px;
+  margin: 0;
+  min-height: 16px;
+  padding: 0;
+  width: 16px;
+}
+
+.productAttachmentOverrideToggle > span,
+.productLargeImageToggle > span {
+  display: inline;
+  margin: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Keep the settings rail compact; narrow workspaces use the existing scrolling tabs. */
+@media (min-width: 1281px) {
+  .settingsCenterShell { grid-template-columns: 168px minmax(0,1fr); gap: 22px; }
+  .settingsCenterNav { gap: 3px; background: white; }
+}
+.settingsNavGroup { padding: 14px 10px 4px; font-size: 11px; color: var(--ink-muted); }
+.settingsNavGroup:first-child { padding-top: 4px; }
+.settingsCenterNavItem { display: flex; align-items: center; gap: 10px; min-height: 38px; }
+.settingsCenterPanel { grid-template-columns: minmax(0,1fr); }
+.settingsCenterPanel > .settingsGroupHeader { padding: 0; margin: 0; }
+.settingsCenterPanel .settingsGroupTitle { font-size: 20px; line-height: 1.5; }
+.settingsCenterPanel > .businessPanel { min-width: 0; }
+.settingsCenterPanel label { min-width: 0; }
+.settingsCenterPanel .compactActionLine { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.inboundContacts { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.inboundContacts .fieldGrid { display: grid; flex: 1 1 360px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px),1fr)); margin: 0; }
+.inboundTemplatePreview [role=alert] { display: flex; gap: 12px; align-items: center; justify-content: center; min-height: 120px; background: var(--paper-soft); }
+.inboundTemplateCard details { margin-top: 10px; color: var(--ink-muted); font-size: 13px; }
+.inboundTemplateCard summary { cursor: pointer; }
+.inboundTemplateCard .inboundTemplateDifferences { min-height: 0; }
+.inboundTemplateGrid { align-items: start; }
+.displaySettingsPanel { padding: 0; }
+.displaySettingsPanel .displayPrefGlobalControls, .prefTools, .prefNumbers { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.displaySettingsPanel .displayPrefGlobalControls { align-items: end; gap: 14px 18px; }
+.displaySettingsPanel .displayPrefTableEditor { grid-template-columns: minmax(0, 1fr); }
+.displaySettingsPanel .displayPrefTablePicker { display: flex; align-items: center; gap: 8px; margin-right: auto; }
+.displaySettingsPanel .displayPrefTablePicker span { white-space: nowrap; }
+.displaySettingsPanel .displayPrefTablePicker select { min-width: 0; width: min(210px,100%); }
+.displaySettingsPanel .displayPrefTableAppearance { align-items: center; }
+.displaySettingsPanel .displayPrefTableAppearance .displayPrefField { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.prefHelp, .batchEdits small { font-size: 12px; color: var(--ink-muted); }
+.displaySettingsPanel .displayPrefColumnPreview, .matrixViewport { display: block; min-width: 0; max-width: 100%; overflow: auto; border-radius: 7px; border: 1px solid var(--border); scrollbar-width: thin; padding: 0; }
+.displayPrefColumnPreview table { table-layout: fixed; border-collapse: collapse; color: var(--ink); font-variant-numeric: tabular-nums; }
+.displayPrefColumnPreview :is(th,td) { padding: 0; border-style: solid; text-align: center; }
+.displayPrefColumnPreview th { position: relative; background: #eef3f8; }
+.displayPrefColumnPreview th button { background: transparent; color: inherit; min-width: 0; padding: 6px 4px; border-radius: 0; border: none; width: 100%; font-size: inherit; line-height: 1.25; overflow-wrap: anywhere; }
+.displayPrefColumnPreview th:is(:hover,[data-current=true]) { background: var(--accent); color: white; }
+.previewResize { position: absolute; inset: 0 -1px 0 auto; width: 7px; cursor: col-resize; touch-action: none; }
+.previewResize:hover { background: #89baf5; }
+.displayPrefColumnPreview tr[data-stripe=true] { background: #f6f9fc; }
+.displayPrefColumnPreview td[data-current=true], .prefMatrix [data-selected=true], .batchEdits { background: #eaf3ff; color: #174d94; }
+.displayPrefColumnPreview td div { display: grid; align-items: center; min-width: 0; padding: 2px 4px; }
+.displayPrefColumnPreview td span { white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.prefInspector { position: fixed; z-index: 120; background: white; padding: 14px; width: min(306px,calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 8px 30px #19365730; outline: none; display: grid; gap: 12px; }
+.prefInspector .prefTools { justify-content: space-between; }
+.prefInspector .prefNumbers { border-block: 1px solid var(--border); padding-block: 12px; }
+.prefTools input[type=search] { width: min(215px,100%); }
+.prefTools label,.matrixRow label { display: flex; align-items: center; flex-direction: row; gap: 6px; font-size: 12px; }
+.displaySettingsPanel input[type=checkbox] { margin: 0; width: 15px; height: 15px; min-height: 0; flex: none; accent-color: var(--accent); }
+.displaySettingsPanel .cellFormatBtn { display: inline-grid; place-items: center; padding: 0; }
+.displaySettingsPanel .cellFormatBtn[aria-pressed=true] { color: #164fa3; background: #deebfe; }
+.displaySettingsPanel .cellFormatBtn[aria-pressed=mixed] { border-bottom: 2px dashed var(--accent); }
+.displaySettingsPanel :is(.prefNumbers,.matrixRow,.batchEdits) select { font-size: 12px; width: auto; padding: 3px; height: 30px; min-height: 0; }
+.displaySettingsPanel .cellFormatStepper { width: 54px; min-height: 30px; height: 30px; padding: 3px; }
+.batchEdits { padding: 8px; border-radius: 7px; font-size: 13px; }
+.matrixViewport { max-height: max(310px,55dvh); }
+.prefMatrix { min-width: 835px; }
+.prefMatrix .matrixRow { display: grid; align-items: center; gap: 8px; grid-template-columns: minmax(136px,1fr) 50px 85px 56px 56px 72px 86px 82px 88px 26px; font-size: 12px; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); padding: 6px 10px; background-color: white; }
+.prefMatrix .matrixRow[data-selected=true] { background-color: #eaf3ff; }
+.prefMatrix .matrixLabels { position: sticky; top: 0; z-index: 2; background: #eef3f8; font-weight: 600; padding-block: 10px; }
+.matrixRow > :first-child { position: sticky; left: -10px; z-index: 1; padding: 5px 8px; background: inherit; }
+@media (max-width: 1280px) { .settingsNavGroup { display: none; } }
+@media (max-width: 600px) {
+  .settingsCenterPanel .settingsGroupTitle { font-size: 17px; }
+  .displaySettingsPanel .displayPrefGlobalControls, .displaySettingsPanel .displayPrefTableEditor { padding: 10px; gap: 10px; }
+  .displaySettingsPanel .displayPrefTablePicker { width: 100%; }
+  .displaySettingsPanel .displayPrefField { max-width: 100%; }
+  .displaySettingsPanel .segmentedOption { padding-inline: 7px; }
+  .displaySettingsPanel .cellFormatBtn { min-height: 32px; }
+  .inboundContacts .fieldGrid { min-width: 0; }
+}
+
+.settingsCenterNav button.settingsCenterNavItem[aria-pressed=true] { background: #e7f1ff; color: #174d94; border-color: transparent; box-shadow: none; }
+.settingsCenterNav button.settingsCenterNavItem[aria-pressed=true] strong { color: inherit; }
+.settingsPanelBody { grid-template-columns: minmax(0,1fr); }
+.settingsCenterPanel .settingsCheckboxLine { display: inline-flex; align-items: center; flex-direction: row; white-space: nowrap; gap: 7px; }
+.settingsCenterPanel .settingsCheckboxLine input[type=checkbox] { width: 16px; height: 16px; margin: 0; }
+.settingsCenterPanel .attachmentHeaderFooterInline { grid-template-columns: minmax(0,1fr) 74px auto; gap: 9px; }
+.settingsCenterPanel .settingsPanelHint { flex: 1 1 235px; line-height: 1.5; }
+.settingsCenterPanel .settingsPanelBody h2 { font-size: 15px; margin: 0; }
+.settingsCenterPanel :is(.factoryMaintenanceFoldout,.customerSettings) .compactActionLine { flex-wrap: nowrap; }
+.settingsCenterPanel .factoryMaintenanceFoldout .factoryDirectoryActions { flex-wrap: wrap; }
+.settingsCenterPanel .factoryMaintenanceFoldout .factoryDirectoryActions > input { flex: 1 1 200px; }
+.factoryMaintenanceFoldout .factoryOwnership { display: grid; gap: 3px; }
+.factoryMaintenanceFoldout .factoryOwnership :is(span,small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.factoryMaintenanceFoldout .factoryOwnership small { color: var(--ink-muted); font-size: 12px; }
+.factoryMaintenanceFoldout .factoryOwnership .settingsCheckboxLine { min-width: 0; }
+.factoryMaintenanceFoldout .factoryOwnership input[type=checkbox] { min-height: 0; flex: none; }
+.factoryMaintenanceFoldout .factoryRowActions { flex-wrap: wrap; }
+.factoryMaintenanceFoldout .denseBusinessTable td { vertical-align: middle; }
+.settingsCenterPanel .compactActionLine > input { min-width: 0; flex: 1 1 auto; }
+.settingsCenterPanel .compactActionLine > button { flex-shrink: 0; }
+.customerSettings .denseBusinessTableWrap { min-width: 0; overflow-x: auto; }
+.customerSettings .denseBusinessTable { min-width: 850px; width: 100%; }
+.customerSettings .denseBusinessTable td { white-space: normal; overflow-wrap: anywhere; }
+.customerSettings :is(td,th):nth-child(5) { width: 20%; }
+.settingsCenterPanel .documentImageQualityPreviewGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.settingsCenterPanel .documentImageQualityPreviewFrame { max-height: 28vh; }
+.settingsCenterPanel .documentImageQualityActions { padding-top: 6px; }
+.settingsCenterPanel .storageSettingsFacts dd { overflow-wrap: anywhere; }
+.displayPrefColumnPreview td { background-color: white; }
+.displayPrefColumnPreview tr[data-stripe=true] td:not([data-current=true]) { background-color: #f6f9fc; }
+.prefInspector .prefNumbers { display: grid; grid-template-columns: 54px 1fr 1fr; font-size: 12px; }
+.prefInspector .prefNumbers > span { color: var(--ink-muted); }
+.prefInspector .prefExample { grid-column: 2 / 4; font-size: 15px; font-variant-numeric: tabular-nums; }
+.prefInspector .prefExample span { display: block; color: var(--accent); }
+@media (max-width: 480px) {
+  .settingsCenterPanel .attachmentHeaderFooterInline { grid-template-columns: 1fr 76px; }
+  .settingsCenterPanel .documentImageQualityPreviewGrid { gap: 8px; }
+  .settingsCenterPanel .documentImageQualityPreviewGrid figcaption { display: block; font-size: 12px; min-height: 38px; }
+  .settingsCenterPanel .documentImageQualityPreviewGrid small { display: block; }
+}

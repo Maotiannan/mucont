@@ -1,0 +1,31 @@
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.body summary { cursor: pointer; color: #22599a; }
+.upload { position: relative; display: grid; gap: 4px; padding: 16px; border: 1px dashed #87a8cb; border-radius: 10px; background: #f5f9ff; color: #1a5087; text-align: center; }
+.upload:focus-within { outline: 2px solid #2865aa; }
+.upload input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; }
+.upload span, .rows small { display: block; color: #52677d; font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.body .stats button { min-width: 0; width: 100%; background: #f4f7fa; padding: 8px 2px; border-radius: 8px; border: 1px solid #dfe6ed; color: inherit; cursor: pointer; font: inherit; }
+.stats button[aria-pressed=true] { border-color: #2563a3; background: #e8f2ff; color: #174e88; }
+.error { color: #ae3224; }
+.rows > div { border-top: 1px solid #e4e9ee; display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 8px; padding: 9px 0; }
+.pages { display: flex; align-items: center; justify-content: space-between; }
+.warnings { max-height: 140px; overflow: auto; }
+@media (max-width: 520px) {
+  .rows > div { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .stats b { display: block; }
+}
+.fix { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(130px,100%),1fr)); gap: 8px; margin-top: 8px; }
+.fix input { width: 100%; min-width: 0; box-sizing: border-box; }
+.controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px; background:#f4f7fa; border-radius:8px; }
+.controls > *, .controls label { min-width:0; max-width:100%; }
+.body input[list] { padding:6px 8px; border:1px solid #bdcbd9; border-radius:6px; max-width:100%; box-sizing:border-box; width:170px; }
+.rows img { display:block; object-fit:contain; margin-top:4px; }
+.fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:8px; }
+.fields dt { font-size:12px; color:#52677d; }
+.fields dd { margin:0; white-space:pre-wrap; }
+@media(max-width:520px){ .rows img { display:inline-block; vertical-align:middle; margin-left:12px; } }
+.progress { display: grid; gap: 5px; color: #174e88; }
+.progress progress { width: 100%; height: 8px; accent-color: #22599a; }
+.stage { color: #174e88; font-weight: 600; }
+@media (max-width: 520px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

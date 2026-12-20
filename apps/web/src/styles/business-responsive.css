@@ -1,0 +1,384 @@
+.piHeaderGrid .orderNoSyncField .inlineInputAction {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.piHeaderGrid .orderNoSyncField input {
+  flex: 1 1 88px;
+  min-width: 0;
+}
+
+.piHeaderGrid .orderNoSyncField button {
+  flex: 0 0 auto;
+  padding-inline: 8px;
+}
+
+@media (max-width: 980px) {
+  .businessShellWithSidebar > .businessSidebar {
+    display: none;
+  }
+
+  .businessShellWithSidebar .businessHeader {
+    flex-wrap: nowrap;
+    min-height: 44px;
+    padding: 3px 8px;
+  }
+
+  .businessShellWithSidebar .businessHeaderTitle h1 {
+    font-size: 16px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .businessShellWithSidebar .businessNavigationOpen {
+    display: inline-grid;
+    flex: 0 0 36px;
+    min-height: 36px;
+    min-width: 36px;
+    padding: 0;
+    place-items: center;
+  }
+
+  .productGalleryToolbar,
+  .productGalleryToolbar.hasCategoryFilter,
+  .productGalleryToolbar:has(.productGalleryToolbarPager) {
+    align-items: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .productGalleryToolbar > input,
+  .productGalleryToolbar > select,
+  .productGalleryToolbar > .productGalleryFilterControls,
+  .productGalleryToolbar > .secondaryButton:not(.productGalleryCollapseButton),
+  .productGalleryToolbarPager,
+  .productGalleryPagerControls {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .productGalleryCollapseButton {
+    justify-self: start;
+    min-width: 36px;
+    width: 36px;
+  }
+
+  .productGalleryPagerControls {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .workspacePageActionRow,
+  .workspacePageActionRow .actionBar,
+  .actionBar {
+    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .piProductStickyToolbar:has(.productGalleryMobilePickerOpen) {
+    position: relative;
+    z-index: 30;
+  }
+
+  .productGalleryMobilePickerOpen .productGalleryToolbar {
+    align-items: stretch;
+    display: grid;
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .productGalleryMobilePickerOpen .productGalleryToolbar > input,
+  .productGalleryMobilePickerOpen .productGalleryToolbar > select,
+  .productGalleryMobilePickerOpen .productGalleryToolbar > .productGalleryFilterControls,
+  .productGalleryMobilePickerOpen .productGalleryToolbarPager {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .productGalleryMobilePickerOpen .productGalleryToolbarPager .productGalleryPagerControls {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .appShell {
+    padding: 10px;
+  }
+
+  .businessHeader {
+    align-items: center;
+    flex-direction: row;
+  }
+
+  .businessHeaderTitle h1 {
+    font-size: 22px;
+  }
+
+  .workspacePageActionRow .actionBar > button,
+  .workspacePageActionRow .actionBar > a {
+    flex: 1 1 140px;
+    max-width: 100%;
+    min-width: 0;
+    width: auto;
+  }
+
+  .workspacePageActionRow,
+  .workspacePageActions,
+  .workspacePageActionRow .actionBar {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .productAttachmentFieldHeading {
+    grid-template-columns: minmax(88px, 1fr) max-content max-content;
+  }
+}
+
+.businessNavigationOpen,
+.businessNavigationDrawer:not([open]) {
+  display: none;
+}
+
+.businessNavigationDrawer {
+  background: var(--paper);
+  border: 0;
+  color: var(--ink);
+  height: 100%;
+  height: 100dvh;
+  inset: 0 auto 0 0;
+  margin: 0;
+  max-height: none;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 0;
+  width: min(300px, calc(100vw - 32px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .businessNavigationDrawer[open] {
+    animation: business-navigation-slide-in 140ms ease-out;
+  }
+}
+
+@keyframes business-navigation-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+.businessNavigationDrawer::backdrop {
+  background: rgb(16 24 40 / 44%);
+}
+
+body:has(.businessNavigationDrawer[open]) {
+  overflow: hidden;
+}
+
+.businessNavigationDrawerContent {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  padding: 10px;
+}
+
+.businessNavigationDrawerHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px 8px;
+}
+
+.businessNavigationDrawer .businessSidebarNav {
+  grid-template-columns: minmax(0, 1fr);
+  overscroll-behavior: contain;
+}
+
+/* Explicit desktop collapse does not change the drawer's row labels. */
+.businessNavigationDrawer .businessSidebarLabel {
+  display: block;
+  justify-self: start;
+  white-space: normal;
+}
+
+.businessNavigationDrawer .businessSidebarStep,
+.businessNavigationDrawer .businessSidebarLogout {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 26px minmax(0, 1fr);
+  justify-content: stretch;
+  padding: 6px 8px;
+  text-align: left;
+  width: 100%;
+}
+
+.businessNavigationDrawer .businessSidebarStepper .businessSidebarStep:not(:last-child)::before {
+  content: none;
+}
+
+.businessNavigationDrawer .businessSidebarGroup,
+.businessNavigationDrawer .businessSidebarGroupItems {
+  justify-items: stretch;
+}
+
+.businessNavigationDrawer .businessSidebarGroupLabel,
+.businessNavigationDrawer .businessSidebarStepNumber {
+  display: inline-block;
+}
+
+@media (max-width: 1280px) {
+  .settingsCenterShell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settingsCenterNav {
+    display: flex;
+    min-width: 0;
+    overflow-x: auto;
+    position: static;
+  }
+
+  .settingsCenterNavItem {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .settingsCenterNavItem span {
+    display: none;
+  }
+}
+
+/* The catalog and PI share data, but only the PI results scroll inside the toolbar. */
+.productLibrary,
+.productCatalogInline .productGallery {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.productLibrary { container: library / inline-size; }
+.productLibrary .productGalleryGrid,
+.productCatalogInline .productGalleryGrid {
+  display: grid;
+  grid-auto-rows: max-content;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr));
+  align-items: stretch;
+}
+.productLibrary .productGalleryCard,
+.productCatalogInline .productGalleryCard {
+  min-width: 0;
+  display: grid;
+  aspect-ratio: auto;
+  grid-template-rows: auto 1fr;
+}
+.productGallery .productGalleryCard::before { display: none; }
+.productGallery .productGalleryImage {
+  position: relative;
+  align-items: center;
+  height: 154px;
+}
+.productGallery .productGalleryThumb { object-fit: contain; }
+.productGallery .productGalleryBody {
+  position: static;
+  min-width: 0;
+  align-content: start;
+}
+.productGallery .productGalleryTitle strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.productGallery .productGalleryBody small {
+  color: var(--ink);
+  font-weight: 650;
+  -webkit-line-clamp: 2;
+}
+.productGalleryCard:has(input:checked) { border-color: var(--accent); }
+.productGallery .productGallerySelect { width: 32px; height: 32px; }
+.productGallery .productGallerySelect input { width: 18px; height: 18px; }
+.productLibrary .productGalleryToolbar.hasCategoryFilter {
+  grid-template-columns: auto minmax(100px, 1fr) minmax(120px, 3fr) minmax(155px, 1fr);
+  align-items: center;
+}
+.productLibrary .productGalleryToolbar > * { min-width: 0; }
+@container library (max-width: 600px) {
+  .productLibrary .productGalleryToolbar.hasCategoryFilter {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "query search" "category filters";
+  }
+  .productGalleryToolbar > input { grid-area: query; }
+  .productGalleryToolbar > button { grid-area: search; }
+  .productGalleryToolbar > select { grid-area: category; }
+  .productGalleryToolbar .productGalleryFilterControls { grid-area: filters; max-width: 160px; }
+}
+@container library (max-width: 410px) {
+  .productLibrary .productGalleryCard {
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .productLibrary .productGalleryImage { height: 100%; min-height: 100px; }
+  .productLibrary .productGalleryThumb { position: absolute; inset: 0; }
+  .productLibrary .productGalleryBody { border-top: none; align-content: center; }
+  .productLibrary .productGalleryBody p { -webkit-line-clamp: 2; }
+}
+@media (max-width: 980px) {
+  .businessShellWithSidebar .businessHeader {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .businessShellWithSidebar .businessHeaderActions { width: auto; }
+}
+@media (min-width: 761px) {
+  .productCatalogInline .productGalleryGrid {
+    grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+    max-height: min(310px, 38dvh);
+  }
+  .productCatalogInline .productGalleryImage { height: 90px; }
+  .productCatalogInline .productGalleryBody :is(strong, p, small) { font-size: 11px; }
+  .productCatalogInline .productGalleryToolbar:has(.productGalleryToolbarPager) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .productCatalogInline .productGalleryToolbar:has(.productGalleryToolbarPager) > input { flex: 1 1 120px; }
+  .productCatalogInline .productGalleryToolbar > :is(button, .productGalleryFilterControls, .productGalleryToolbarPager) { width: auto; }
+}
+@media (max-width: 760px) {
+  .productCatalogInline .productGalleryMobilePicker { display: none; }
+  .productCatalogInline .productGalleryMobilePickerOpen .productGalleryGrid {
+    max-height: none;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 266px), 1fr));
+  }
+  .productGalleryMobilePickerOpen .productGalleryCard { grid-template-rows: auto; }
+  .productGalleryMobilePickerOpen .productGalleryImage { height: 94px; }
+  .productCatalogInline .productGalleryMobilePickerOpen .productGalleryToolbar {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .productCatalogInline .productGalleryMobilePickerOpen .productGalleryToolbar > :is(input, .productGalleryFilterControls) {
+    grid-column: auto;
+  }
+  .productGalleryMobilePickerOpen .productGalleryToolbarPager { margin: 0; }
+}
+@media (max-width: 640px) {
+  .workspacePage:has(.productLibrary) .workspacePageActionRow .actionBar > button {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+  }
+}
+@media (max-height: 500px) and (min-width: 761px) {
+  .piProductStickyToolbar:has(.productGalleryCard) { position: static; }
+  .productCatalogInline .productGalleryGrid { max-height: 170px; }
+}
+
+.productGalleryGrid[aria-busy="true"] .productGalleryThumb {
+  visibility: hidden;
+}

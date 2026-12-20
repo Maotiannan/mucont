@@ -1,0 +1,523 @@
+/* Shared rules consolidated from the legacy global stylesheet. */
+.contractA4Sheet .denseBusinessTableWrap {
+  overflow-x: auto;
+}
+
+.denseBusinessTableWrap {
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.denseBusinessTable {
+  border-collapse: collapse;
+  min-width: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.denseBusinessTable.customerProfileTextTable {
+  min-width: 880px;
+}
+
+.denseBusinessTable th,
+.denseBusinessTable td {
+  border: 1px solid #d1d9e3;
+  color: #1f2d3d;
+  font-size: 11px;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  padding: 2px 3px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.denseBusinessTable th {
+  background: #edf2f7;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.denseBusinessTable input,
+.denseBusinessTable textarea,
+.denseBusinessTable select {
+  border: 1px solid #cfd8e3;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 11px;
+  min-height: 20px;
+  padding: 1px 2px;
+  width: 100%;
+}
+
+.denseBusinessTable .cellInput {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 18px;
+  padding: 1px 0;
+}
+
+.denseBusinessTable textarea {
+  min-height: 18px;
+  resize: none;
+}
+.denseBusinessTable td textarea.cellInput {
+  display: block;
+  resize: none;
+  field-sizing: content;
+  min-height: 32px;
+  overflow: hidden;
+}
+
+.denseBusinessTable .totalRow td,
+.denseBusinessTable tr.totalRow td {
+  font-weight: 800;
+}
+
+.businessTablePager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 8px 2px 2px;
+  font-size: 12px;
+  color: var(--ink-muted, #5a6b7b);
+}
+
+.piRecordTableWrap .denseBusinessTable {
+  min-width: 0;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.denseBusinessTable.resizableBusinessTable th,
+.denseBusinessTable.resizableBusinessTable td {
+  width: auto;
+}
+
+.denseBusinessTableWrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 80%);
+  margin: 10px 0;
+}
+
+.denseBusinessTable {
+  background: #ffffff;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.denseBusinessTable th,
+.denseBusinessTable td {
+  border-color: #d7dfe7;
+  color: #213142;
+  font-size: 11.5px;
+  line-height: 1.22;
+  padding: 3px 4px;
+}
+
+.denseBusinessTable th {
+  background: #e9eef3;
+  color: #2b3e52;
+  font-weight: 900;
+}
+
+.denseBusinessTable .totalRow td,
+.denseBusinessTable tr.totalRow td {
+  background: #f5f0e8;
+  color: #14202d;
+}
+
+.denseBusinessTable input,
+.denseBusinessTable textarea,
+.denseBusinessTable select {
+  border-color: #c5d0da;
+  border-radius: 4px;
+  min-height: 22px;
+}
+
+.denseBusinessTable .cellInput {
+  background: #fffdfa;
+}
+.denseBusinessTableWrap {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  margin: 8px 0;
+}
+
+.denseBusinessTable th,
+.denseBusinessTable td {
+  border-color: var(--business-grid-line-color, var(--table-line, var(--line)));
+  border-width: var(--table-border-width, 1px);
+  color: var(--ink);
+  font-size: var(--table-font-size, 11.5px);
+  line-height: 1.25;
+  padding: var(--table-cell-pad-y, 4px) var(--table-cell-pad-x, 6px);
+}
+.denseBusinessTable tbody tr:nth-child(even):not(.totalRow):not(.subtotalRow) td {
+  background-color: var(--business-table-row-zebra-background, var(--table-zebra, transparent));
+}
+
+.denseBusinessTable th {
+  background: var(--paper-soft);
+  color: var(--ink-muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.denseBusinessTable .totalRow td,
+.denseBusinessTable tr.totalRow td {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.denseBusinessTable input,
+.denseBusinessTable textarea,
+.denseBusinessTable select {
+  border-color: var(--border);
+  border-radius: 4px;
+  font-size: inherit;
+  min-height: var(--table-control-height, var(--table-row-min, 24px));
+  padding: 2px 6px;
+}
+
+.denseBusinessTableWrap[data-effective-table-density="ultraCompact"] .denseBusinessTable th,
+.denseBusinessTableWrap[data-effective-table-density="ultraCompact"] .denseBusinessTable td {
+  letter-spacing: 0;
+}
+
+.denseBusinessTableWrap[data-effective-table-density="ultraCompact"] .iconMiniButton {
+  border-radius: 3px;
+  height: 18px;
+  min-height: 18px;
+  min-width: 18px;
+  width: 18px;
+}
+
+.denseBusinessTableWrap[data-effective-table-density="ultraCompact"] .businessStatusBadge {
+  border-radius: 4px;
+  font-size: 10px;
+  min-height: 18px;
+  padding: 1px 4px;
+}
+.denseBusinessTableWrap {
+  min-width: 0;
+}
+.denseBusinessTableWrap {
+  height: auto;
+  flex-shrink: 0;
+  max-height: none;
+  min-height: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+
+.shipmentOrderLineTable thead th {
+  position: static;
+}
+
+/* Use the shared horizontal scroll container while all freight rows stay in page flow. */
+.invoiceFreightAllocationWrap.denseBusinessTableWrap {
+  max-height: none;
+}
+
+.denseBusinessTableWrap[data-overflow-left] {
+  --table-edge-left: rgb(31 51 72 / 18%);
+}
+
+.denseBusinessTableWrap[data-overflow-right] {
+  --table-edge-right: rgb(31 51 72 / 18%);
+}
+
+.denseBusinessTableWrap:is([data-overflow-left], [data-overflow-right])::before {
+  background:
+    linear-gradient(to right, var(--table-edge-left, transparent), transparent) left / 12px 100% no-repeat,
+    linear-gradient(to left, var(--table-edge-right, transparent), transparent) right / 12px 100% no-repeat;
+  content: "";
+  display: block;
+  height: var(--table-edge-height, 0px);
+  left: 0;
+  margin-bottom: calc(-1 * var(--table-edge-height, 0px));
+  pointer-events: none;
+  position: sticky;
+  z-index: 4;
+}
+
+@media print {
+  .denseBusinessTableWrap:is([data-overflow-left], [data-overflow-right])::before {
+    content: none;
+  }
+}
+
+:root:is(:not([data-table-scrollbar]), [data-table-scrollbar="hidden"]) .denseBusinessTableWrap {
+  scrollbar-width: none;
+}
+
+:root[data-table-scrollbar="thin"] .denseBusinessTableWrap {
+  scrollbar-width: thin;
+  scrollbar-color: #98a9bb #edf1f5;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  :root:is(:not([data-table-scrollbar]), [data-table-scrollbar="hidden"]) .denseBusinessTableWrap::-webkit-scrollbar:horizontal {
+    display: none;
+  }
+
+  :root[data-table-scrollbar="thin"] .denseBusinessTableWrap {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  :root[data-table-scrollbar="thin"] .denseBusinessTableWrap::-webkit-scrollbar {
+    height: 8px;
+    background: #edf1f5;
+  }
+
+  :root[data-table-scrollbar="thin"] .denseBusinessTableWrap::-webkit-scrollbar-thumb:horizontal {
+    background: #98a9bb;
+    border-radius: 4px;
+  }
+}
+.denseBusinessTable td {
+  vertical-align: top;
+}
+
+.denseBusinessTable td input:not([type="checkbox"]):not([type="file"]),
+.denseBusinessTable td textarea,
+.denseBusinessTable td select {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  box-shadow: none;
+  transition: background 100ms ease, border-color 100ms ease;
+}
+
+.denseBusinessTable td input:not([type="checkbox"]):not([type="file"]):hover,
+.denseBusinessTable td textarea:hover,
+.denseBusinessTable td select:hover {
+  background: var(--paper-soft);
+}
+
+.denseBusinessTable td input:not([type="checkbox"]):not([type="file"]):focus,
+.denseBusinessTable td textarea:focus,
+.denseBusinessTable td select:focus {
+  background: var(--paper);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  position: relative;
+  z-index: 1;
+}
+.denseBusinessTable td input:not([type="checkbox"]):not([type="file"]),
+.denseBusinessTable td textarea {
+  text-align: inherit;
+}
+.denseBusinessTable tr.totalRow td {
+  border-top: 2px solid var(--border-strong);
+  vertical-align: middle;
+}
+
+.displayPrefPreview .denseBusinessTableWrap {
+  margin: 0;
+}
+
+.denseBusinessTableWrap[data-business-table-scroll-container="true"] {
+  max-width: 100%;
+}
+
+.denseBusinessTable [data-pin="left"],
+.denseBusinessTable [data-pin="right"] {
+  background-clip: padding-box;
+  position: sticky;
+  z-index: 3;
+}
+
+.denseBusinessTable [data-pin="left"] {
+  left: var(--business-table-pin-offset, 0);
+}
+
+.denseBusinessTable [data-pin="right"] {
+  right: var(--business-table-pin-offset, 0);
+}
+
+.denseBusinessTable thead [data-pin] {
+  background-color: var(--paper-soft, #f7f8fa);
+  z-index: 6;
+}
+
+.denseBusinessTable tbody td[data-pin] {
+  background-color: var(
+    --business-table-pin-background,
+    var(--business-table-row-background, var(--paper, #ffffff))
+  );
+}
+
+:root[data-table-zebra="on"] .denseBusinessTable tbody tr:nth-child(even):not(.totalRow):not(.subtotalRow) td[data-pin] {
+  background-color: var(
+    --business-table-pin-zebra-background,
+    var(
+      --business-table-row-zebra-background,
+      var(--business-table-pin-background, var(--business-table-row-background, var(--table-zebra, #f7f9fb)))
+    )
+  );
+}
+
+.denseBusinessTable tbody tr[aria-selected="true"] td[data-pin],
+.denseBusinessTable tbody tr.selectedRow td[data-pin] {
+  background-color: var(--business-table-pin-selected-background, var(--accent-soft, #eef6ff));
+}
+
+.denseBusinessTable tbody tr.totalRow td[data-pin],
+.denseBusinessTable tbody tr.subtotalRow td[data-pin] {
+  background-color: var(--business-table-pin-summary-background, var(--accent-soft, #eef6ff));
+}
+
+.denseBusinessTable [data-pin-edge="left"] {
+  --business-table-pin-edge-shadow: 5px 0 7px -6px rgb(25 36 49 / 45%);
+  box-shadow: var(--business-table-pin-edge-shadow);
+}
+
+.denseBusinessTable [data-pin-edge="right"] {
+  --business-table-pin-edge-shadow: -5px 0 7px -6px rgb(25 36 49 / 45%);
+  box-shadow: var(--business-table-pin-edge-shadow);
+}
+
+/* Keep the reading aid separate from zebra/status/pinned base colors. Frozen
+   cells stay opaque; the inset outline changes no geometry or edge shadows. */
+.denseBusinessTable [data-cell-focus-row="true"],
+.denseBusinessTable [data-cell-focus-column="true"] {
+  background-image: linear-gradient(rgb(64 136 255 / 16%), rgb(64 136 255 / 16%));
+}
+
+.denseBusinessTable td[data-cell-focus-row="true"][data-cell-focus-column="true"] {
+  background-image: linear-gradient(rgb(64 136 255 / 29%), rgb(64 136 255 / 29%));
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.denseBusinessTable thead th[data-cell-focus-column="true"] {
+  box-shadow: inset 0 -2px 0 #2563eb, var(--business-table-pin-edge-shadow, 0 0 transparent);
+}
+/* Invoice columns have no business minimum. Clip controls/text at the chosen
+   width while retaining the original header resize handles. */
+.invoiceLineTable.resizableBusinessTable {
+  min-width: 0;
+  width: var(--business-table-width);
+}
+.invoiceLineTable.denseBusinessTable th,
+.invoiceLineTable.denseBusinessTable td {
+  min-width: 0;
+  padding-inline: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.invoiceLineTable.denseBusinessTable td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.invoiceLineTable .invoiceNumericCell {
+  text-align: right;
+}
+.invoiceLineTable.denseBusinessTable .cellInput {
+  min-width: 0;
+  max-width: 100%;
+  text-align: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+}
+
+/* The original header retains horizontal pinning and all React interactions.
+   Vertical movement is coordinated against viewport AND clipping ancestors. */
+@media screen {
+  thead[data-coordinated-table-header="true"] {
+    position: relative;
+    z-index: 10;
+    transform: translateY(var(--table-header-shift, 0px));
+  }
+  thead[data-coordinated-table-header="true"] th {
+    top: auto !important;
+    background-color: var(--paper-soft, #f4f7fb);
+  }
+  thead[data-table-header-floating="true"] { box-shadow: 0 2px 3px rgb(24 39 57 / 12%); }
+}
+
+/* The ORDER NO cell already expands the group. Keep the action for layouts that hide it. */
+table:has(> thead th[data-column-key="orderNo"]) .groupExpandFallback {
+  display: none;
+}
+
+.tableWidthToolbar {
+  gap: 6px;
+}
+
+.tableColumnSettingsPanel {
+  position: fixed;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 20px rgb(25 36 49 / 16%);
+}
+
+.tableColumnSettingsPanel > button {
+  align-self: flex-end;
+}
+
+.tableColumnSettingsRows {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tableColumnSettingsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tableColumnSettingsRow label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+
+.tableColumnSettingsRow input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.tableColumnSettingsRow label > span {
+  margin: 0;
+  color: inherit;
+}
+
+.tableColumnSettingsRow select {
+  width: auto;
+  min-height: 28px;
+  padding: 2px 6px;
+}
+
+.tableColumnSettingsRow small {
+  grid-column: 1 / -1;
+  color: var(--ink-muted);
+}

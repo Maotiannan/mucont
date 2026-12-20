@@ -1,0 +1,1395 @@
+/* Shared rules consolidated from the legacy global stylesheet. */
+.inboundOrderGeneratedButton {
+  background: #e8f6ed;
+  border-color: #68a97b;
+  color: #1f6b3a;
+}
+
+.inboundOrderGeneratedButton:hover:not(:disabled) {
+  background: #d9f0e1;
+  border-color: #3f8657;
+}
+
+.appShell {
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.productGalleryToolbar {
+  align-items: center;
+  display: grid;
+  gap: 6px;
+  grid-template-columns: auto minmax(260px, 520px) auto;
+  justify-content: start;
+}
+
+.productGalleryToolbar.hasCategoryFilter {
+  grid-template-columns: auto minmax(140px, 220px) minmax(220px, 420px) auto;
+  justify-content: start;
+}
+.productGalleryToolbar:has(.productGalleryToolbarPager) {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.productGalleryToolbar:has(.productGalleryToolbarPager) > input {
+  flex: 1 1 260px;
+}
+
+.productGalleryToolbarPager {
+  margin-left: auto;
+}
+
+.productGalleryFilterControls {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+}
+
+.productGalleryFilterControls > select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.productCatalogSortControl {
+  align-items: center;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: inline-flex;
+  flex: 0 0 36px;
+  height: 36px;
+  justify-content: center;
+  position: relative;
+  width: 36px;
+}
+
+.productCatalogSortControl:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.productCatalogSortControl:has(select:disabled) {
+  opacity: 0.5;
+}
+
+.productCatalogSortControl select {
+  cursor: pointer;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.productGalleryPagerControls,
+.productGalleryPagerTrailingAction {
+  align-items: center;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.actionBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.actionBar button {
+  flex: 1 1 116px;
+}
+
+.contractAttachmentMaintenanceBar .actionBar {
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .appShell {
+    padding: 20px;
+  }
+
+  .actionBar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+}
+
+.businessShellWithSidebar.businessSidebarCollapsed {
+  --business-sidebar-width: 68px;
+  --business-sidebar-gap: 14px;
+}
+
+.businessSidebar {
+  background: #ffffff;
+  border: 1px solid #cfd9e6;
+  border-radius: 12px;
+  box-shadow: 0 16px 34px rgba(32, 48, 68, 0.08);
+  box-sizing: border-box;
+  display: grid;
+  gap: 10px;
+  padding: 14px 12px;
+  position: sticky;
+  top: 12px;
+  width: var(--business-sidebar-width);
+}
+
+.businessSidebarBrand {
+  border-bottom: 1px solid #e4ebf3;
+  display: grid;
+  gap: 3px;
+  min-height: 46px;
+  padding: 0 2px 10px;
+}
+
+.businessSidebarBrand strong {
+  color: #182536;
+  font-size: 17px;
+  line-height: 1.15;
+  word-break: keep-all;
+}
+
+.businessSidebarToggle {
+  background: #f6f9fd;
+  border: 1px solid #cbd8e6;
+  border-radius: 8px;
+  color: #1f354f;
+  cursor: pointer;
+  font-weight: 900;
+  height: 34px;
+  min-height: 34px;
+  min-width: 0;
+  padding: 0 10px;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.businessSidebarToggle:hover {
+  background: #eaf3ff;
+  border-color: #9bbbe3;
+}
+
+.businessSidebarNav {
+  display: grid;
+  gap: 5px;
+}
+
+.businessSidebarStep {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #30445c;
+  cursor: pointer;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 24px minmax(0, 1fr);
+  min-height: 36px;
+  min-width: 0;
+  padding: 5px 8px;
+  text-align: left;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, color 0.16s ease;
+  width: 100%;
+}
+
+.businessSidebarStep:hover {
+  background: #f0f6ff;
+  border-color: #d2e2f4;
+}
+
+.businessSidebarStep strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.businessSidebarStepActive {
+  background: #eaf3ff;
+  border-color: #86aee9;
+  box-shadow: inset 3px 0 0 #1f63c4;
+  color: #123f86;
+}
+
+.businessSidebarIndex {
+  align-items: center;
+  background: #edf3fa;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 11px;
+  font-weight: 900;
+  height: 24px;
+  justify-content: center;
+  width: 24px;
+}
+
+.businessSidebarCollapsed .businessSidebar {
+  gap: 8px;
+  padding: 10px 8px;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand .eyebrow {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand strong {
+  align-items: center;
+  background: #10233c;
+  border-radius: 10px;
+  color: #ffffff;
+  display: flex;
+  font-size: 13px;
+  height: 38px;
+  justify-content: center;
+  letter-spacing: 0;
+  text-align: center;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand {
+  border-bottom: 0;
+  justify-items: center;
+  min-height: 38px;
+  padding: 0;
+}
+
+.businessSidebarCollapsed .businessSidebarToggle {
+  align-items: center;
+  font-size: 12px;
+  height: 30px;
+  justify-self: center;
+  min-height: 30px;
+  min-width: 0;
+  padding: 0;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarIndex {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarStep {
+  border-color: #d9e3ef;
+  gap: 0;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  min-height: 38px;
+  min-width: 0;
+  padding: 0 2px;
+  text-align: center;
+  width: 50px;
+}
+
+.businessSidebarCollapsed .businessSidebarStep strong {
+  font-size: 12px;
+  line-height: 1.1;
+  max-width: 48px;
+  white-space: nowrap;
+}
+
+.businessWorkspaceMain {
+  min-width: 0;
+  width: 100%;
+}
+
+.storageStatusBar {
+  align-items: center;
+  border: 1px solid;
+  display: grid;
+  gap: 4px 12px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.storageStatusBar strong {
+  font-size: 13px;
+}
+
+.storageStatusBar span {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.storageStatusBarOutage {
+  background: #fff1f2;
+  border-color: #f1a5ad;
+  color: #8b1e2d;
+}
+
+.storageStatusBarMaintenance {
+  background: #fff8e6;
+  border-color: #e6c46e;
+  color: #6e4b00;
+}
+
+.storageInitialSkeleton {
+  display: grid;
+  gap: 10px;
+}
+
+.storageInitialSkeleton span {
+  animation: storageSkeletonPulse 1.4s ease-in-out infinite;
+  background: #e8edf3;
+  display: block;
+  height: 42px;
+}
+
+.storageInitialSkeleton span:nth-child(2) {
+  width: 86%;
+}
+
+.storageInitialSkeleton span:nth-child(3) {
+  width: 72%;
+}
+
+.storageImagePlaceholder {
+  align-items: center;
+  background: #eef2f5;
+  box-sizing: border-box;
+  color: #667482;
+  display: inline-flex;
+  font-size: 11px;
+  justify-content: center;
+  min-height: 48px;
+  overflow: hidden;
+  padding: 6px;
+  text-align: center;
+}
+
+@keyframes storageSkeletonPulse {
+  50% {
+    opacity: 0.48;
+  }
+}
+
+@media (max-width: 720px) {
+  .storageStatusBar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.businessHeader {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 auto 20px;
+}
+
+.businessHeaderActions {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+}
+
+.spin { animation: businessTaskSpin 1s linear infinite; }
+@keyframes businessTaskSpin { to { transform: rotate(360deg); } }
+.workspacePageHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.workspacePageBlurb {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 70ch;
+}
+
+.workspacePageActions {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.workspacePageStep {
+  align-items: center;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 11px;
+  gap: 8px;
+  margin: -8px 0 14px;
+}
+
+.workspacePageStepIndex {
+  background: var(--accent-soft);
+  border-radius: 999px;
+  color: var(--accent-strong);
+  font-weight: 800;
+  padding: 1px 9px;
+}
+
+.workspacePageStepLabel {
+  font-weight: 700;
+}
+
+.workspacePageStepContext {
+  color: var(--ink);
+}
+
+.workspacePageBody {
+  min-width: 0;
+}
+
+.businessNoticeOverflow {
+  background: rgba(250, 252, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 800;
+  justify-self: center;
+  padding: 4px 8px;
+  pointer-events: auto;
+}
+
+.businessNoticeHeader {
+  align-items: flex-start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.businessNoticeHeader strong {
+  color: currentColor;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.businessNoticeDismiss,
+.businessNoticeDetailsButton {
+  background: transparent;
+  border: 0;
+  color: currentColor;
+  min-height: 24px;
+  padding: 1px 4px;
+}
+
+.businessNoticeDismiss {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.businessNoticeSummary {
+  color: currentColor;
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.businessNoticeGroup {
+  display: grid;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+.businessNoticeGroup > span {
+  font-weight: 800;
+}
+
+.businessNoticeGroupItems {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.businessNoticeGroupItems li {
+  overflow-wrap: anywhere;
+}
+
+.businessNoticeDetailsButton {
+  font-size: 10px;
+  font-weight: 800;
+  margin-top: 6px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.businessNoticeDismiss:hover,
+.businessNoticeDetailsButton:hover {
+  background: rgb(255 255 255 / 55%);
+}
+
+@media (max-width: 980px) {
+
+  .productGalleryToolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .businessHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.appShell {
+  padding: 18px;
+}
+
+.businessShellWithSidebar.businessSidebarCollapsed {
+  --business-sidebar-width: 68px;
+  --business-sidebar-gap: 12px;
+}
+
+.businessSidebar {
+  align-content: start;
+  background: linear-gradient(180deg, #172535 0%, #203142 100%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  color: #f7fbff;
+  min-height: calc(100vh - 36px);
+  overflow: auto;
+  padding: 12px;
+  top: 18px;
+}
+
+.businessSidebarBrand {
+  align-items: center;
+  border-bottom: 1px solid rgb(255 255 255 / 14%);
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  min-height: 58px;
+  padding: 0 0 12px;
+}
+
+.businessSidebarBrandMark {
+  align-items: center;
+  background: #f7fbff;
+  border: 1px solid rgb(255 255 255 / 70%);
+  border-radius: 8px;
+  color: #172535;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 900;
+  height: 42px;
+  justify-content: center;
+  width: 42px;
+}
+
+.businessSidebarBrand .eyebrow {
+  color: #aebfcd;
+  grid-column: 2;
+  margin: 0;
+}
+
+.businessSidebarBrand strong {
+  color: #ffffff;
+  font-size: 16px;
+  grid-column: 2;
+  letter-spacing: 0;
+}
+
+.businessSidebarToggle {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 18%);
+  border-radius: 6px;
+  color: #eef5fb;
+}
+
+.businessSidebarToggle:hover {
+  background: rgb(255 255 255 / 14%);
+  border-color: rgb(255 255 255 / 30%);
+}
+
+.businessSidebarNav {
+  gap: 6px;
+}
+
+.businessSidebarStep {
+  background: transparent;
+  border-color: rgb(255 255 255 / 8%);
+  border-radius: 6px;
+  color: #d9e4ec;
+  min-height: 40px;
+  padding: 6px 8px;
+}
+
+.businessSidebarStep:hover {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 18%);
+  color: #ffffff;
+}
+
+.businessSidebarStepActive {
+  background: #f7fbff;
+  border-color: #f7fbff;
+  box-shadow: inset 4px 0 0 #c47d22;
+  color: #132437;
+}
+
+.businessSidebarIndex {
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  color: #f7fbff;
+}
+
+.businessSidebarStepActive .businessSidebarIndex {
+  background: #e7edf3;
+  border-color: #d3dce5;
+  color: #153b66;
+}
+
+.businessSidebarCollapsed .businessSidebar {
+  padding: 10px 8px;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand {
+  border-bottom: 0;
+  display: grid;
+  justify-items: center;
+  min-height: 42px;
+  padding: 0;
+}
+
+.businessSidebarCollapsed .businessSidebarBrandMark,
+.businessSidebarCollapsed .businessSidebarBrand .eyebrow {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand strong {
+  background: #f7fbff;
+  border-radius: 8px;
+  color: #172535;
+  font-size: 13px;
+  height: 38px;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarStep {
+  border-color: rgb(255 255 255 / 14%);
+  min-height: 38px;
+  min-width: 0;
+  width: 50px;
+}
+
+.businessSidebarCollapsed .businessSidebarStepActive {
+  border-color: #f7fbff;
+}
+
+.businessWorkspaceMain {
+  min-width: 0;
+}
+
+.businessHeader {
+  align-items: stretch;
+  background: linear-gradient(135deg, #fffdfa 0%, #f7f9fb 64%, #eef3f6 100%);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-tight);
+  gap: 18px;
+  margin: 0 0 12px;
+  padding: 14px 16px;
+}
+
+.businessHeaderTitle {
+  align-content: center;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.businessHeaderTitle .eyebrow {
+  color: var(--amber);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  margin-bottom: 0;
+}
+
+.businessHeaderActions {
+  align-content: center;
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.businessSidebarStep:hover:not(:disabled) {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 18%);
+  box-shadow: none;
+  color: #ffffff;
+}
+
+.businessSidebarStepActive:hover:not(:disabled) {
+  background: #f7fbff;
+  border-color: #f7fbff;
+  color: #132437;
+}
+
+.businessSidebarToggle:hover:not(:disabled) {
+  background: rgb(255 255 255 / 14%);
+  border-color: rgb(255 255 255 / 30%);
+  box-shadow: none;
+}
+
+.productGalleryToolbar {
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+@media (max-width: 980px) {
+
+  .businessSidebar {
+    min-height: 0;
+    position: relative;
+    top: auto;
+    width: 100%;
+  }
+
+  .businessSidebarNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .businessSidebarStep {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .businessHeaderActions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .appShell {
+    padding: 10px;
+  }
+
+  .businessSidebarNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .businessHeader {
+    padding: 12px;
+  }
+
+  .businessSidebarToggle,
+.businessSidebarStep {
+    width: auto;
+  }
+}
+.appShell {
+  padding: 14px;
+}
+
+.businessShellWithSidebar.businessSidebarCollapsed {
+  --business-sidebar-width: 60px;
+  --business-sidebar-gap: 12px;
+}
+.businessSidebar {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-tight);
+  color: var(--ink);
+  padding: 10px;
+}
+
+.businessSidebarBrand {
+  border-bottom: 1px solid var(--line);
+  min-height: 50px;
+  padding: 0 0 10px;
+}
+
+.businessSidebarBrandMark {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  border-radius: var(--radius);
+}
+
+.businessSidebarBrand .eyebrow {
+  color: var(--ink-muted);
+}
+
+.businessSidebarBrand strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.businessSidebarToggle {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  min-height: 28px;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.businessSidebarToggle:hover,
+.businessSidebarToggle:hover:not(:disabled) {
+  background: var(--fog);
+  border-color: var(--border-strong);
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.businessSidebarNav {
+  gap: 3px;
+}
+
+.businessSidebarStep {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  font-weight: 600;
+  min-height: 36px;
+  min-width: 0;
+  padding: 6px 8px;
+}
+
+.businessSidebarStep:hover,
+.businessSidebarStep:hover:not(:disabled) {
+  background: var(--fog);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.businessSidebarStepActive,
+.businessSidebarStepActive:hover:not(:disabled) {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--accent-strong);
+}
+
+.businessSidebarStep strong {
+  font-weight: 600;
+}
+
+.businessSidebarStepActive strong {
+  font-weight: 800;
+}
+
+.businessSidebarIndex {
+  background: var(--fog);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--ink-muted);
+  font-weight: 800;
+}
+
+.businessSidebarStepActive .businessSidebarIndex {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand strong {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.businessSidebarCollapsed .businessSidebarStep {
+  border-color: transparent;
+}
+
+.businessSidebarCollapsed .businessSidebarStepActive {
+  border-color: transparent;
+}
+.businessHeader {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+  gap: 14px;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+}
+
+.businessHeaderTitle {
+  gap: 4px;
+}
+
+.businessHeaderTitle .eyebrow {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.actionBar {
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.actionBar button {
+  flex: 0 0 auto;
+  min-width: 96px;
+}
+.productGalleryToolbar {
+  background: var(--paper-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+}
+.businessHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 14px;
+}
+
+.businessHeaderTitle {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  min-width: 0;
+}
+
+.businessHeaderTitle h1 {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.businessHeaderStepIndex {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 5px;
+  color: #ffffff;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 800;
+  height: 22px;
+  justify-content: center;
+  width: 22px;
+}
+
+.businessHeaderActions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.businessWorkspaceMain {
+  min-width: 0;
+}
+
+.productGalleryPagerControls {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.productGalleryPagerControls select {
+  min-height: 30px;
+  width: auto;
+}
+
+.productGalleryPagerControls .secondaryButton {
+  flex: 0 0 auto;
+  min-height: 30px;
+  min-width: 64px;
+  padding: 4px 12px;
+}
+.businessSidebarCollapsed .businessSidebar {
+  align-items: center;
+  padding: 10px 6px;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  grid-template-columns: none;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0 10px;
+  width: 100%;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand strong {
+  align-items: center;
+  background: var(--accent);
+  border-radius: var(--radius);
+  color: #ffffff;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 800;
+  grid-column: auto;
+  height: 36px;
+  justify-content: center;
+  width: 36px;
+}
+
+.businessSidebarCollapsed .businessSidebarToggle {
+  margin: 8px auto;
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+
+.businessSidebarCollapsed .businessSidebarNav {
+  justify-items: center;
+  width: 100%;
+}
+
+.businessSidebarCollapsed .businessSidebarStep {
+  align-items: center;
+  display: flex;
+  gap: 0;
+  height: 38px;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarStep strong {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarIndex {
+  display: inline-flex;
+  height: 26px;
+  margin: 0;
+  width: 26px;
+  font-size: 12px;
+}
+
+.businessSidebarCollapsed .businessSidebarStepActive .businessSidebarIndex {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.businessSidebarStepper {
+  position: relative;
+}
+
+.businessSidebarStep {
+  position: relative;
+}
+.businessSidebarStepper .businessSidebarStep:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 50%;
+  bottom: -3px;
+  width: 2px;
+  background: var(--border);
+  z-index: 0;
+}
+
+.businessSidebarStepper .businessSidebarStep .businessSidebarIndex {
+  position: relative;
+  z-index: 1;
+}
+.businessSidebarStepDone .businessSidebarIndex {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.businessSidebarStepper .businessSidebarStepDone:not(:last-child)::before {
+  background: var(--green);
+}
+
+.businessSidebarStepDone strong {
+  color: var(--ink);
+}
+
+.businessSidebarStepDone:hover {
+  background: var(--fog);
+}
+.businessSidebarCollapsed .businessSidebarStepper .businessSidebarStep:not(:last-child)::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.businessShellWithSidebar.businessSidebarCollapsed {
+  --business-sidebar-width: 64px;
+  --business-sidebar-gap: 12px;
+}
+
+.businessSidebar {
+  width: var(--business-sidebar-width);
+}
+
+.businessSidebarBrand {
+  align-items: center;
+  column-gap: 10px;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+}
+
+.businessSidebarBrandText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.businessSidebarBrandText .eyebrow {
+  grid-column: auto;
+  margin: 0;
+}
+
+.businessSidebarBrandText strong {
+  grid-column: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.businessSidebarToggle {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.businessSidebarStep {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 26px minmax(0, 1fr);
+}
+
+.businessSidebarLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.businessSidebarStepActive .businessSidebarLabel,
+.businessSidebarStepDone .businessSidebarLabel {
+  font-weight: 800;
+}
+
+.businessSidebarCollapsed .businessSidebar {
+  align-items: center;
+  padding: 10px 6px;
+}
+
+.businessSidebarCollapsed .businessSidebarBrand {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0 10px;
+  width: 100%;
+}
+
+.businessSidebarCollapsed .businessSidebarBrandText {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarToggle {
+  height: 38px;
+  margin: 8px auto;
+  min-height: 38px;
+  min-width: 0;
+  padding: 0;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarNav {
+  justify-items: center;
+  width: 100%;
+}
+
+.businessSidebarCollapsed .businessSidebarStep {
+  display: flex;
+  gap: 0;
+  height: 38px;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 0;
+  padding: 0;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarLabel {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarIndex {
+  display: inline-flex;
+  height: 26px;
+  margin: 0;
+  width: 26px;
+}
+
+.workspacePageActionRow {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.workspacePageActionRow .actionBar {
+  margin-top: 0;
+}
+
+@media (max-width: 980px) {
+  .businessShellWithSidebar.businessSidebarCollapsed {
+    --business-sidebar-width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .businessSidebar {
+    position: relative;
+    top: auto;
+    width: 100%;
+  }
+
+  .businessSidebarBrandText,
+.businessSidebarCollapsed .businessSidebarBrandText,
+.businessSidebarLabel,
+.businessSidebarCollapsed .businessSidebarLabel {
+    display: block;
+  }
+
+  .businessSidebarNav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .businessSidebarCollapsed .businessSidebarStep {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    justify-content: stretch;
+    padding: 6px 8px;
+    width: 100%;
+  }
+}
+
+.businessSidebar {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 24px);
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+}
+
+.businessSidebarNav {
+  align-content: start;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-y: auto;
+  padding: 2px 1px 10px;
+}
+
+.businessSidebarGroup,
+.businessSidebarGroupItems {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.businessSidebarGroupLabel {
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0;
+  padding: 0 8px 2px;
+}
+
+.businessSidebarStepNumber {
+  color: var(--ink-muted);
+  display: inline-block;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 6px;
+  min-width: 12px;
+}
+
+.businessSidebarFooter {
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.businessSidebarAccount {
+  padding: 2px 10px 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.businessSidebarCollapsed .businessSidebar .businessSidebarAccount { display: none; }
+
+.businessSidebarLogout {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 26px minmax(0, 1fr);
+  min-height: 38px;
+  padding: 6px 8px;
+  width: 100%;
+}
+
+.businessSidebarLogout > svg {
+  justify-self: center;
+}
+
+.businessSidebarLogout:hover,
+.businessSidebarLogout:focus-visible {
+  background: var(--paper-soft);
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.businessSidebarCollapsed .businessSidebarGroupLabel,
+.businessSidebarCollapsed .businessSidebarStepNumber {
+  display: none;
+}
+
+.businessSidebarCollapsed .businessSidebarNav,
+.businessSidebarCollapsed .businessSidebarGroup,
+.businessSidebarCollapsed .businessSidebarGroupItems {
+  justify-items: center;
+  width: 100%;
+}
+
+.businessSidebarCollapsed .businessSidebarLogout {
+  display: flex;
+  height: 38px;
+  justify-content: center;
+  min-width: 0;
+  padding: 0;
+  width: 38px;
+}
+
+.businessSidebarCollapsed .businessSidebarFooter {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}

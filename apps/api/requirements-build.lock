@@ -1,0 +1,3 @@
+# Isolated packaging tools; never re-resolved while building a release.
+setuptools==80.9.0
+wheel==0.45.1

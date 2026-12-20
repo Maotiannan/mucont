@@ -1,0 +1,147 @@
+{
+  "id": "default",
+  "displayName": "默认进仓单模板",
+  "description": "通用进仓单，A4 纵向打印。",
+  "renderer": "reportlab-pdf",
+  "outputFileNamePattern": "{厂} {单} {进仓编号} 进仓单",
+  "page": {
+    "size": "A4",
+    "marginMillimeters": 9.5
+  },
+  "theme": {
+    "fontFamily": "Microsoft YaHei",
+    "titleFontSize": 22,
+    "sectionTitleFontSize": 13,
+    "bodyFontSize": 10.5,
+    "accentColor": "#0C5A9C",
+    "borderColor": "#1F2937",
+    "labelColor": "#374151",
+    "textColor": "#111827",
+    "highlightBackgroundColor": "#FEE2E2",
+    "highlightTextColor": "#E10600"
+  },
+  "header": {
+    "title": "进仓单",
+    "subtitle": "Inbound Order"
+  },
+  "sections": [
+    {
+      "title": "基础信息",
+      "fields": [
+        {
+          "label": "工厂",
+          "sources": [
+            "厂"
+          ],
+          "isRequired": true
+        },
+        {
+          "label": "单号",
+          "sources": [
+            "单"
+          ],
+          "isRequired": true,
+          "highlight": true
+        },
+        {
+          "label": "进仓编号",
+          "sources": [
+            "进仓编号"
+          ],
+          "isRequired": true,
+          "highlight": true
+        }
+      ]
+    },
+    {
+      "title": "货品信息",
+      "fields": [
+        {
+          "label": "货物类型",
+          "sources": [
+            "货"
+          ],
+          "fallbackText": "辅料",
+          "isRequired": false
+        },
+        {
+          "label": "唛头",
+          "sources": [
+            "唛头"
+          ],
+          "fallbackText": "-",
+          "isRequired": false
+        },
+        {
+          "label": "件数",
+          "sources": [
+            "件数"
+          ],
+          "isRequired": true,
+          "highlight": true
+        }
+      ]
+    }
+  ],
+  "manualEntry": {
+    "description": "按列填写工厂、订单和货物信息。",
+    "fields": [
+      {
+        "label": "工厂",
+        "source": "厂",
+        "isRequired": true
+      },
+      {
+        "label": "单号",
+        "source": "单",
+        "isRequired": true
+      },
+      {
+        "label": "进仓编号",
+        "source": "进仓编号",
+        "isRequired": true
+      },
+      {
+        "label": "物品名",
+        "source": "货",
+        "defaultValue": "",
+        "isRequired": false
+      },
+      {
+        "label": "件数/体积",
+        "source": "件数",
+        "isRequired": true
+      },
+      {
+        "label": "唛头",
+        "source": "唛头",
+        "defaultValue": "",
+        "isRequired": false
+      },
+      {
+        "label": "货号",
+        "source": "货号",
+        "defaultValue": "",
+        "isRequired": false
+      },
+      {
+        "label": "车牌",
+        "source": "车牌",
+        "placeholder": "车牌",
+        "isRequired": false
+      },
+      {
+        "label": "送货司机手机号",
+        "source": "送货司机手机号",
+        "placeholder": "送货司机手机号",
+        "isRequired": false
+      },
+      {
+        "label": "送货工厂",
+        "source": "送货工厂",
+        "defaultValue": "",
+        "isRequired": false
+      }
+    ]
+  }
+}

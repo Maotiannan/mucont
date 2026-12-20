@@ -1,0 +1,59 @@
+[project]
+name = "mu-contract-api"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.13.3",
+  "boto3>=1.40,<2",
+  "email-validator>=2.2.0",
+  "fastapi==0.139.2",
+  "httpx>=0.27.2",
+  "openpyxl>=3.1.5",
+  "pillow>=10.4.0",
+  "psycopg[binary]>=3.2.3",
+  "pypdf>=5.0.0",
+  "pydantic-settings>=2.6.0",
+  "PyYAML>=6.0",
+  "python-multipart>=0.0.20",
+  "python-docx>=1.1.2",
+  "python-calamine>=0.6,<1",
+  "reportlab>=4.2,<5",
+  "sqlalchemy>=2.0.36",
+  "starlette==1.3.1",
+  "uvicorn[standard]>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "fastjsonschema==2.21.2",
+  "pymupdf>=1.24,<2",
+  "pytest>=8.3.3",
+  "pytest-asyncio>=0.24.0",
+  "ruff>=0.7.0",
+]
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"mu_contract_api.modules.orders" = ["*.sql"]
+"mu_contract_api.modules.shipments" = ["templates/*.xlsx"]
+"mu_contract_api.modules.inbound_orders" = ["assets/*", "assets/legacy/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = ["-m", "not office_rendering"]
+markers = [
+    "master_marks: exercise real current customer-mark boundary using an isolated transport",
+  "office_rendering: tests that launch LibreOffice or render Office files to PDF; run explicitly with -m office_rendering",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
