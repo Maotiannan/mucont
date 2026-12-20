@@ -37,6 +37,8 @@ MuCont 是一个可独立运行的外贸业务工作台，覆盖报价与 PI、�
 
 ## 开发验证
 
+向主线推送或提交 PR 时，GitHub Actions 会并行执行 API 测试和 Web 测试、类型检查及生产构建。检查只使用合成资料，不连接部署实例。
+
 ```sh
 cd apps/api
 python3.12 -m venv .venv
